@@ -1,0 +1,16 @@
+{
+  "name": "room-battle-3d",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A 4-player 3D room-code multiplayer arena game",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "express": "^4.21.2",
+    "ws": "^8.18.0"
+  }
+}
