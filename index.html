@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>ROOM BATTLE · 3D 联机竞技场</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <div id="game"></div>
+  <section id="lobby" class="overlay">
+    <div class="panel">
+      <div class="eyebrow">ONLINE MULTIPLAYER · 3D ARENA</div>
+      <h1>ROOM <span>BATTLE</span></h1>
+      <p class="sub">创建房间，分享房间号，和好友展开 3D 对战。</p>
+      <label>你的昵称</label><input id="name" maxlength="12" value="玩家" placeholder="输入昵称">
+      <div class="actions"><button id="create" class="primary">创建房间</button></div>
+      <div class="or">或者加入好友的房间</div>
+      <div class="joinrow"><input id="roomCode" maxlength="6" inputmode="numeric" placeholder="输入 6 位房间号"><button id="join">加入</button></div>
+      <p id="status" class="status">正在连接服务器…</p>
+    </div>
+  </section>
+  <section id="waiting" class="overlay hidden">
+    <div class="panel compact">
+      <div class="eyebrow">ROOM CREATED</div><h2>等待玩家加入</h2>
+      <div class="room-number" id="roomNumber">------</div>
+      <p class="sub">把房间号发给好友。最多 4 人，至少 2 人开始。</p>
+      <div id="roster" class="roster"></div>
+      <button id="start" class="primary full">开始游戏</button>
+      <button id="back" class="ghost full">离开房间</button>
+      <p id="waitStatus" class="status"></p>
+    </div>
+  </section>
+  <div id="hud" class="hidden">
+    <div class="hudtop"><div class="roomtag">ROOM <b id="hudRoom">------</b></div><div class="health"><span>HP</span><b id="hp">100</b><i><em id="hpbar"></em></i></div></div>
+    <div id="scoreboard" class="scoreboard"></div>
+    <div class="crosshair">+</div>
+    <div class="hint">WASD 移动 · 鼠标转向 · 点击射击 · ESC 释放鼠标</div>
+    <div class="mobile-controls">
+      <div class="pad"><button data-key="w">▲</button><div><button data-key="a">◀</button><button data-key="s">▼</button><button data-key="d">▶</button></div></div>
+      <button id="fire" class="fire">开火</button>
+    </div>
+  </div>
+  <div id="notice" class="notice hidden"></div>
+  <div id="end" class="overlay hidden"><div class="panel compact"><div class="eyebrow">MATCH FINISHED</div><h2 id="winner">胜利者</h2><p class="sub">本局结束</p><button id="again" class="primary full">返回房间</button></div></div>
+  <script type="module" src="/game.js"></script>
+</body></html>
